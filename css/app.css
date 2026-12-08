@@ -173,7 +173,7 @@ button { cursor: pointer; }
 .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 /* ---------- Historial (tabla) ---------- */
-.table-wrap { overflow: auto; margin: 0 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); max-height: calc(100vh - 210px); }
+.table-wrap { overflow: auto; margin: 0 14px; width: fit-content; max-width: calc(100% - 28px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); max-height: calc(100vh - 210px); }
 table.hist { border-collapse: separate; border-spacing: 0; font-size: 14px; }
 table.hist th, table.hist td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; text-align: center; white-space: nowrap; }
 table.hist thead th { position: sticky; top: 0; background: #fafbf9; z-index: 2; font-weight: 600; padding: 8px 6px; }
@@ -184,6 +184,9 @@ table.hist .day { border: 0; background: none; padding: 0; font-weight: 600; fon
 table.hist .day small { display: block; color: var(--muted); font-weight: 500; }
 table.hist td button { all: unset; display: grid; place-items: center; width: 52px; height: 44px; font-size: 20px; font-weight: 700; color: var(--ok); cursor: pointer; }
 table.hist td.off button { color: transparent; }
+table.hist .totcol { position: sticky; right: 0; z-index: 1; background: #f3faf5; border-left: 1px solid var(--line); padding: 8px 10px; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+table.hist thead .totcol { z-index: 3; background: #e7f5ec; font-size: 13px; line-height: 1.15; }
+table.hist thead .totcol small { display: block; color: var(--muted); font-weight: 500; }
 
 /* ---------- Ajustes ---------- */
 .setting { padding: 14px; }

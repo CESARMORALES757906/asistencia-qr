@@ -1,6 +1,6 @@
 // Versión y archivos de la app. Lo usan la página y el service worker.
 // Cambia APP_VERSION en cada publicación para que los celulares se actualicen.
-self.APP_VERSION = '1.0.0';
+self.APP_VERSION = '1.1.0';
 self.APP_ASSETS = [
   './',
   'index.html',

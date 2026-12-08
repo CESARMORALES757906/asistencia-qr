@@ -553,13 +553,13 @@
     const dayLabel = (k) => { const [y, m, d] = k.split('-'); const wd = Store.keyToDate(k).toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', ''); return `${d}/${m}<small>${wd} ${y.slice(2)}</small>`; };
 
     const table = days.length ? `<div class="table-wrap" id="tw"><table class="hist">
-        <thead><tr><th class="namecol">Alumno</th>${days.map((d) => `<th><button class="day" data-day="${d}">${dayLabel(d)}</button></th>`).join('')}</tr></thead>
+        <thead><tr><th class="namecol">Alumno</th>${days.map((d) => `<th><button class="day" data-day="${d}">${dayLabel(d)}</button></th>`).join('')}<th class="totcol">Asistencias<small>de ${plural(days.length, 'día', 'días')}</small></th></tr></thead>
         <tbody>${g.students.map((s) => {
           const total = days.filter((d) => (att[d] || []).includes(s.id)).length;
-          return `<tr><td class="namecol">${esc(s.name)}<small>${total}/${days.length} asistencias</small></td>${days.map((d) => {
+          return `<tr><td class="namecol">${esc(s.name)}</td>${days.map((d) => {
             const on = (att[d] || []).includes(s.id);
             return `<td class="${on ? '' : 'off'}"><button data-cell="${d}|${s.id}" aria-label="${on ? 'Asistió' : 'Faltó'}">*</button></td>`;
-          }).join('')}</tr>`;
+          }).join('')}<td class="totcol">${total}</td></tr>`;
         }).join('')}</tbody></table></div>
         <p class="small" style="margin:10px 16px">Toca una casilla para corregirla. * = asistió, vacío = faltó.</p>`
       : `<div class="empty"><div class="art">📅</div><h3>Todavía no hay días</h3><div>Cuando pases lista, aquí verás cada día.</div></div>`;
@@ -583,7 +583,7 @@
         c.parentElement.classList.toggle('off', !on);
         c.setAttribute('aria-label', on ? 'Asistió' : 'Faltó');
         const total = Store.days(gid).filter((k) => Store.isPresent(gid, k, sid)).length;
-        c.closest('tr').querySelector('.namecol small').textContent = `${total}/${days.length} asistencias`;
+        c.closest('tr').querySelector('td.totcol').textContent = total;
         return;
       }
       const h = e.target.closest('[data-day]');

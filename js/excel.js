@@ -27,15 +27,26 @@ const Excel = (() => {
     state.groups.forEach((g) => {
       const hoja = sheetName(g.name, used);
       const days = Object.keys(state.att[g.id] || {}).sort();
-      const aoa = [['Alumno', ...days.map(Store.keyToDMY)]];
+      const totalHead = `Asistencias (de ${days.length} ${days.length === 1 ? 'día' : 'días'})`;
+      const aoa = [['Alumno', ...days.map(Store.keyToDMY), totalHead]];
       g.students.forEach((s, i) => {
-        aoa.push([s.name, ...days.map((d) => ((state.att[g.id][d] || []).includes(s.id) ? '*' : ''))]);
+        const marks = days.map((d) => ((state.att[g.id][d] || []).includes(s.id) ? '*' : null)); // null = celda vacía
+        aoa.push([s.name, ...marks, marks.filter(Boolean).length]);
         backup.push(['alumno', hoja, g.id, g.name, i + 2, s.code, s.name, s.printed ? 1 : 0, s.id]);
       });
       backup.push(['grupo', hoja, g.id, g.name, '', '', '', '', '']);
       const ws = XLSX.utils.aoa_to_sheet(aoa);
+      // Total con fórmula: si corrigen un * en Excel, el total se actualiza solo
+      if (days.length) {
+        const tc = days.length + 1;
+        g.students.forEach((s, i) => {
+          const r = i + 1;
+          const range = `${XLSX.utils.encode_cell({ r, c: 1 })}:${XLSX.utils.encode_cell({ r, c: days.length })}`;
+          ws[XLSX.utils.encode_cell({ r, c: tc })].f = `COUNTA(${range})`;
+        });
+      }
       const wName = Math.max(10, ...g.students.map((s) => s.name.length)) + 2;
-      ws['!cols'] = [{ wch: wName }, ...days.map(() => ({ wch: 11 }))];
+      ws['!cols'] = [{ wch: wName }, ...days.map(() => ({ wch: 11 })), { wch: totalHead.length + 2 }];
       XLSX.utils.book_append_sheet(wb, ws, hoja);
       names.push(hoja);
     });
