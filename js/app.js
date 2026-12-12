@@ -159,9 +159,25 @@
   }
   function refreshChip() { const c = $('#offchip'); if (c) c.outerHTML = offlineChip(); }
 
+  // ---- Actualizaciones automáticas ----
+  // updateViaCache 'none': el celular siempre pregunta a internet si hay versión nueva.
+  // Al volver a la app (iPhone la "despierta" sin recargar) se vuelve a revisar.
+  // Cuando llega la versión nueva se recarga sola, salvo que estés a la mitad de algo.
+  let swReg = null, hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller), pendingReload = false;
+  const safeReload = () => { if (document.querySelector('.modal-wrap') || location.hash.startsWith('#/lista')) { pendingReload = true; return; } location.reload(); };
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) safeReload(); hadController = true; });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (pendingReload) return safeReload();
+      if (swReg) swReg.update().catch(() => {});
+    });
+    setInterval(() => { if (pendingReload) safeReload(); }, 5000);
+  }
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', async () => {
-      try { await navigator.serviceWorker.register('sw.js'); } catch (e) { /* sin SW */ }
+      try { swReg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) { /* sin SW */ }
       for (let i = 0; i < 40; i++) {
         await checkOffline();
         refreshChip();

@@ -1,4 +1,7 @@
 // Service worker: guarda la app en el celular para que funcione sin internet.
+// La versión va aquí también: el celular solo detecta cambios en este archivo.
+// No la cambies a mano: usa  node tools/bump.js <versión>
+const SW_BUILD = '1.1.2';
 importScripts('js/config.js');
 
 const PREFIX = 'asistencia-qr-';

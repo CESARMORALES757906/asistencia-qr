@@ -1,6 +1,6 @@
 // Versión y archivos de la app. Lo usan la página y el service worker.
-// Cambia APP_VERSION en cada publicación para que los celulares se actualicen.
-self.APP_VERSION = '1.1.1';
+// Para publicar una versión nueva usa:  node tools/bump.js <versión>  (cambia aquí y en sw.js)
+self.APP_VERSION = '1.1.2';
 self.APP_ASSETS = [
   './',
   'index.html',
